@@ -34,7 +34,7 @@ static uint8_t XD badge_k[NPORTS];               /* ROT: the port number's colou
 static uint8_t XD was_empty[NPORTS];             /* ROT: the port was empty at its last visit */
 static uint8_t XD hdr_icon[3];                   /* the header icon on screen (sprite and colour), 0 = not drawn */
 enum { BK_EMPTY = 0, BK_CELL, BK_FAULT };
-#define UI_C_DKGREEN 0x0AC0                      /* ROT: an empty port's number, and the barbed wire's frame (#0e5a06) */
+#define UI_C_DKGREEN 0xFFFF                      /* ROT: an empty port's number, and the barbed wire's frame (#0e5a06) */
 #define UI_C_BONE    0xEEF9                      /* ROT: the input skull (#e8dcc8) */
 
 /* ROT screensaver: no battery anywhere, nothing running, no key changing anything for SAVER_AFTER control passes (about 3 min) */
