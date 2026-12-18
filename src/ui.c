@@ -362,7 +362,7 @@ static void header_icon(const ui_state_t *s, uint8_t e, uint16_t bg) REENT
     if (e == 0) spr = s->run && ((anim >> 6) & 1) ? SPR_BOLT_SPARK : SPR_BOLT;
     else if (e == 1) { spr = SPR_SKULL5; c = s->alarm ? th(R_BAD) : UI_C_BONE; }
     else spr = SPR_SPIKE5;
-    k = (uint8_t)(spr + (c == UI_C_NEON ? 0x40 : c == UI_C_BONE ? 0x80 : 0xC0));
+    k = (uint8_t)(spr + (e == 1 ? (s->alarm ? 0xC0 : 0x80) : 0x40));
     if (hdr_icon[e] == k) return;                    /* only when it changes: the control pass is the charger's clock */
     hdr_icon[e] = k;
     lcd_sprite2((uint8_t)(box_x(e) + 2), UI_HDR_Y + 3, 10, 14, SPR_BITS(spr), 0, 0, c, bg, 0);    /* twice its size */
