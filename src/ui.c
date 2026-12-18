@@ -35,7 +35,7 @@ static uint8_t XD was_empty[NPORTS];             /* ROT: the port was empty at i
 static uint8_t XD hdr_icon[3];                   /* the header icon on screen (sprite and colour), 0 = not drawn */
 enum { BK_EMPTY = 0, BK_CELL, BK_FAULT };
 #define UI_C_DKGREEN 0xFFFF                      /* ROT: an empty port's number, and the barbed wire's frame (#0e5a06) */
-#define UI_C_BONE    0xEEF9                      /* ROT: the input skull (#e8dcc8) */
+#define UI_C_BONE    0xFFFF                      /* ROT: the input skull (#e8dcc8) */
 
 /* ROT screensaver: no battery anywhere, nothing running, no key changing anything for SAVER_AFTER control passes (about 3 min) */
 #define SAVER_AFTER  40000u
@@ -531,7 +531,7 @@ static void element(const ui_state_t *s, uint8_t e) REENT
     } else if (part == 1) {
         /* charging: the measured current, 1 s in 4 the target; idle: the target; an OFF port says so; else the state */
         static const CODE char *const NAME[] = { "", "TEST", "", "REST", "FULL", "BLEED", "ERR" };   /* by PS_* */
-        fg = status_color(st);
+        fg = full ? th(R_BG) : status_color(st);
         if (st == PS_IDLE && off) { scopy(t, "OFF"); fg = th(R_DIM); }
         else if ((st == PS_CHARGE && s->tphase && !s->view) || st == PS_IDLE) { t[0] = '>'; amps1(t + 1, s->want[p]); fg = th(R_INFO); }
         else if (st == PS_CHARGE && s->parked[p]) { scopy(t, "LIMIT"); fg = th(R_WARN); }      /* waiting for room under a user limit */
@@ -542,7 +542,7 @@ static void element(const ui_state_t *s, uint8_t e) REENT
         if (ROT) { put(e, x + 13, y + 19, 1, fg, bg, t); return; }   /* ROT: small, under the eye */
     } else {
         st &= 7;
-        fg = th(R_DOT0 + st);
+        fg = full ? th(R_BG) : th(R_DOT0 + st);
         if (st == PS_FAULT && !s->blink) fg = bg;              /* errors blink */
         {
             /* the port number's colour, then the big eye: sprites 0..6 are the PS_* icons; a charging eye looks around and blinks */
