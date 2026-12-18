@@ -3,7 +3,7 @@
 #   publish  only after "test" passed: SHA256SUMS, a signed build-provenance attestation, and a release: rot-latest (moves to the
 #            newest build of the branch), or, for a version tag v*, a release of that version with RELEASE_NOTES.md (kept, never changed)
 # Third-party actions are pinned to commit SHAs (the tag in the comment); the SDCC download is checked by its SHA-256.
-name: WS3 Unlocked build
+name: WS3 DedSec firmware build
 on:
   push:
     branches: [rot-theme]
